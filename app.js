@@ -1,23 +1,26 @@
 
-// ------------------
+/*  here  I tried get and this is the way could find to work and 
+i could use here let or const but doesnt matter */
+
 var apiKey = "6498cca2617d214c78df11180084ce69";
 var apiUrl = "https://api.openweathermap.org/data/2.5/weather?lat=44.34&lon=10.99&appid=" + apiKey;
 
 
-function fetchWeatherCallback(callback) {
+function fetchWeatherCallback(callback) { /*  here i use function to fetch weather  data suing callback  */
   fetch(apiUrl)
-    .then(function(res){ return res.json(); })
-    .then(function(data){ callback(null, data); })
-    .catch(function(err){ callback(err, null); });
+    .then(function(res){ return res.json(); }) /*  this return to json */
+    .then(function(data){ callback(null, data); }) /*  here call the callback with data */
+    .catch(function(err){ callback(err, null); }); /*  error handling  */
 }
 
 
 function fetchWeatherPromise() {
-  return fetch(apiUrl).then(function(res){ return res.json(); });
+  return fetch(apiUrl).then(function(res){ return res.json(); });/* Return a promise that fetches the 
+  API and converts it to JSON */
 }
 
 
-async function fetchWeatherAsync() {
+async function fetchWeatherAsync() { /* i use  try and catch and async function and  await that waits for the fetch to complete */
   try {
     var res = await fetch(apiUrl);
     var data = await res.json();

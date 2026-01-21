@@ -13,7 +13,7 @@ async function fetchBusinessNews() {
 
     const data = await response.json();
 
-    // Clear loading text
+    
     newsDiv.innerHTML = "";
 
     data.articles.forEach(article => {
@@ -33,3 +33,5 @@ async function fetchBusinessNews() {
 }
 
 fetchBusinessNews();
+
+
